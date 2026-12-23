@@ -94,6 +94,7 @@ $project = Get-ChildItem -File -Filter *.uproject
 
 ## 制作与协作
 
+- [四层平面图与路线说明](Docs/Plans/README.md) · [一楼](Docs/Plans/1F.png) · [二楼](Docs/Plans/2F.png) · [地下一层](Docs/Plans/B1.png) · [地下二层](Docs/Plans/B2.png)
 - [制作流程、提示词示例与画面对比](Docs/Workflow.md) · [石拱建模脚本](Tools/Workflow/stone_arch.py) · [导览图生成方法](Tools/Plans/README.md)
 - [维护状态与二次创作](Docs/CONTRIBUTING.md) · [使用 AI 继续开发](AGENTS.md) · [版本记录](Docs/CHANGELOG.md)
 
