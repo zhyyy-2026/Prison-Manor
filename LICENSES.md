@@ -6,4 +6,4 @@
 - [适用的原创代码](LICENSE-CODE.md)采用项目专用非商业许可。
 - [第三方声明与素材清单](THIRD_PARTY_NOTICES.md)列出原作、引擎、外部组件及待核实内容。请同时保留随包提供的 `NOTICES.txt` 等独立声明。
 
-可从[项目仓库](https://github.com/zhyyy-2026/Prison-Manor-Release/blob/main/LICENSE.md)查阅补充授权。
+可从[项目仓库](https://github.com/zhyyy-2026/Prison-Manor/blob/main/LICENSE.md)查阅补充授权。

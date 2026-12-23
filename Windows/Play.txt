@@ -16,4 +16,4 @@ Vibe Coding（需求与反馈）  zhyyy-2026
 原作  《魔法少女的魔女审判》     开发工具  Unreal Engine 5 和 Blender
 本项目为非官方三维场景重制，与 OpenAI、Epic Games 及原作权利方无官方合作或隶属关系。
 使用与分发说明见同目录的 LICENSE.md、THIRD_PARTY_NOTICES.md 及 NOTICES.txt。
-https://github.com/zhyyy-2026/Prison-Manor-Release
+https://github.com/zhyyy-2026/Prison-Manor

@@ -1,11 +1,11 @@
 # Prison Manor · Windows 独立版
 
-如果只想游览，直接下载 [v1.1.0 的两个 Windows ZIP](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.1.0)，按[首页说明](../README.md)解压。以下步骤供需要自己编译的开发者使用。
+如果只想游览，直接下载 [v1.1.0 的两个 Windows ZIP](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0)，按[首页说明](../README.md)解压。以下步骤供需要自己编译的开发者使用。
 
 ## 准备材料
 
-1. 从 [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.0.0) 下载 `Prison-Manor-UE5-01-of-04.zip` 至 `Prison-Manor-UE5-04-of-04.zip`。核对该页的 `SHA256SUMS.txt`，将四包解压并合并。找到直接包含 `.uproject`、`Config` 和 `Content` 的文件夹。其名称可以沿用旧版原名。
-2. 获取 [v1.1.0 源代码](https://github.com/zhyyy-2026/Prison-Manor-Release/tree/v1.1.0)，保留仓库目录结构。`Windows/PrisonManor.uproject` 是脚本使用的工程模板，场景在上一步的四个包中。
+1. 从 [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) 下载 `Prison-Manor-UE5-01-of-04.zip` 至 `Prison-Manor-UE5-04-of-04.zip`。核对该页的 `SHA256SUMS.txt`，将四包解压并合并。找到直接包含 `.uproject`、`Config` 和 `Content` 的文件夹。其名称可以沿用旧版原名。
+2. 获取 [v1.1.0 源代码](https://github.com/zhyyy-2026/Prison-Manor/tree/v1.1.0)，保留仓库目录结构。`Windows/PrisonManor.uproject` 是脚本使用的工程模板，场景在上一步的四个包中。
 3. 参考构建环境为 64 位 Windows、UE 5.8.4、Visual Studio 2022、MSVC 14.44、Windows SDK 10.0.22621 和 .NET Framework SDK。安装 UE 所需的 C++ 游戏开发工具。准备地图时需要引擎的 Python Editor Script Plugin 和 Editor Scripting Utilities。生成发行 ZIP 时另用 Python 3.11 或更新版本。
 4. 选择可写、路径较短的独立输出目录。仓库和输出目录路径不要包含空格。建议输出目录和 UE 安装在同一个盘，让引擎将安装目录写为相对路径。请给工程副本、编译中间文件、引擎缓存和最终压缩包留出空间。
 

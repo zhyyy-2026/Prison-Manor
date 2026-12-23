@@ -6,22 +6,22 @@
 
 **OpenAI GPT** 负责分析参考图中的透视与材质，设计场景布局。**OpenAI Codex** 用 Python 脚本在 **Blender** 中建模，在 **Unreal Engine 5** 中搭建场景、布置灯光，并用 C++ 实现自由漫游、开门和昼夜切换等交互。
 
-[Windows 漫游与通用模型](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.1.0) · [UE5 工程与 Blender 源文件](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.0.0) · [四层导览图](Docs/Plans/README.md) · [仓库结构](#仓库结构)
+[Windows 漫游与通用模型](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0) · [UE5 工程与 Blender 源文件](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) · [四层导览图](Docs/Plans/README.md) · [仓库结构](#仓库结构)
 
 ## 下载哪个版本
 
 | 用途 | 到哪里下载 | 需要的文件 |
 | --- | --- | --- |
-| 在 Windows 上自由漫游 | [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.1.0) | 文件名含 `Windows` 的 01、02 两个 ZIP。无需安装 UE5 编辑器 |
-| 在 Blender 中编辑模型 | [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.0.0) | `Prison-Manor.blend`，用 Blender 5.3 打开，内嵌 79 张图像 |
-| 在其他三维软件中导入 | [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.1.0) | `Prison-Manor-GLB.zip` 或 `Prison-Manor-FBX.zip`，任选一种 |
-| 修改场景和交互 | [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.0.0) | 全部四个 UE5 包。编译独立版另需 [v1.1.0 的代码](https://github.com/zhyyy-2026/Prison-Manor-Release/tree/v1.1.0/Windows) |
+| 在 Windows 上自由漫游 | [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0) | 文件名含 `Windows` 的 01、02 两个 ZIP。无需安装 UE5 编辑器 |
+| 在 Blender 中编辑模型 | [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) | `Prison-Manor.blend`，用 Blender 5.3 打开，内嵌 79 张图像 |
+| 在其他三维软件中导入 | [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0) | `Prison-Manor-GLB.zip` 或 `Prison-Manor-FBX.zip`，任选一种 |
+| 修改场景和交互 | [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) | 全部四个 UE5 包。编译独立版另需 [v1.1.0 的代码](https://github.com/zhyyy-2026/Prison-Manor/tree/v1.1.0/Windows) |
 
 请在对应发行页的 **Assets** 下下载大文件。两个版本号区分下载内容，各自的源码压缩包均对应本仓库同一份代码与文档。GitHub 的 **Code → Download ZIP** 只包含仓库中的代码、工具、导览图和文档。各发行页的 `SHA256SUMS.txt` 用于核对该版本附件，在 PowerShell 中运行 `Get-FileHash .\文件名` 即可查看本地文件的 SHA-256。
 
 ## Windows 快速开始
 
-1. 下载 [Windows 01](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/download/v1.1.0/Prison-Manor-Windows-01-of-02.zip) 和 [Windows 02](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/download/v1.1.0/Prison-Manor-Windows-02-of-02.zip)。
+1. 下载 [Windows 01](https://github.com/zhyyy-2026/Prison-Manor/releases/download/v1.1.0/Prison-Manor-Windows-01-of-02.zip) 和 [Windows 02](https://github.com/zhyyy-2026/Prison-Manor/releases/download/v1.1.0/Prison-Manor-Windows-02-of-02.zip)。
 2. 对两个 ZIP 分别选择“全部解压”，两次指定**同一个空目录**。合并同名文件夹，保留两包中的全部文件。
 3. 打开 `Prison Manor` 文件夹，双击 **`Prison Manor.exe`**。请保留旁边的 `Engine` 和 `PrisonManor` 子目录。首次启动可能需要等待。
 
@@ -43,7 +43,7 @@
 下图列出仓库的主要目录和文件。完整 UE5 工程、Blender 源文件、FBX / GLB 模型和 Windows 漫游版请从[对应发行版](#下载哪个版本)下载。
 
 ```text
-Prison-Manor-Release/
+Prison-Manor/
 ├── Docs/                     导览与制作文档
 │   ├── Plans/                四层平面图、路线和机关位置
 │   └── Workflow.md           建模案例与画面验收方法

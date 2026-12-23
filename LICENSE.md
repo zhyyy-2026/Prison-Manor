@@ -1,6 +1,6 @@
 # Prison Manor · 监牢使用许可
 
-[Prison Manor](https://github.com/zhyyy-2026/Prison-Manor-Release) 的许可人及项目主创使用 `yuzhouge` 作为美术署名，GitHub 账号为 [zhyyy-2026](https://github.com/zhyyy-2026)。
+[Prison Manor](https://github.com/zhyyy-2026/Prison-Manor) 的许可人及项目主创使用 `yuzhouge` 作为美术署名，GitHub 账号为 [zhyyy-2026](https://github.com/zhyyy-2026)。
 
 本项目免费分享。对许可人有权授权的原创部分，你可以在相应条款下非商业使用、修改、二次创作和分享。请按实际使用的内容核对署名、许可说明和修改记录要求。
 
@@ -18,8 +18,8 @@
 
 | 版本 | 适用内容 |
 | --- | --- |
-| [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.0.0) | `Prison-Manor.blend`、四个 UE5 分包里的原创美术和项目自编交互脚本。 |
-| [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.1.0) | 对应仓库和 FBX、GLB、Windows 包中的原创美术与适用代码。 |
+| [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) | `Prison-Manor.blend`、四个 UE5 分包里的原创美术和项目自编交互脚本。 |
+| [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0) | 对应仓库和 FBX、GLB、Windows 包中的原创美术与适用代码。 |
 
 这项补充授权不改变原有独立授权。使用旧版时可将本文件、相应许可和第三方声明与下载包一同保存。依 [CC 法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans)，以后停止分享或更换条款也不能撤回已授予且使用者持续遵守的 CC 许可。
 

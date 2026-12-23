@@ -1,6 +1,6 @@
 # Prison Manor 代码非商业使用许可 1.0
 
-版权所有 © zhyyy-2026。项目来源为 [Prison Manor · 监牢](https://github.com/zhyyy-2026/Prison-Manor-Release)。本许可是项目专用的中文软件许可，限制商业用途。
+版权所有 © zhyyy-2026。项目来源为 [Prison Manor · 监牢](https://github.com/zhyyy-2026/Prison-Manor)。本许可是项目专用的中文软件许可，限制商业用途。
 
 ## 适用代码
 
@@ -24,7 +24,7 @@
 
 ```text
 原始代码 © zhyyy-2026 · Prison Manor（监牢）
-项目来源 https://github.com/zhyyy-2026/Prison-Manor-Release
+项目来源 https://github.com/zhyyy-2026/Prison-Manor
 许可 Prison Manor 代码非商业使用许可 1.0
 ```
 

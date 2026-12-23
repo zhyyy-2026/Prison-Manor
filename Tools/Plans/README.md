@@ -4,7 +4,7 @@
 
 ## 准备素材
 
-下载项目 [v1.0.0 发行版](https://github.com/zhyyy-2026/Prison-Manor-Release/releases/tag/v1.0.0) 的 `Prison-Manor.blend` 和 UE5 工程。以下命令从仓库根目录运行，示例中素材存放在仓库外的 `..\assets` 目录。脚本会自动查找其中含有门位配置的 UE5 工程目录，保留解压后的原目录名即可。
+下载项目 [v1.0.0 发行版](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) 的 `Prison-Manor.blend` 和 UE5 工程。以下命令从仓库根目录运行，示例中素材存放在仓库外的 `..\assets` 目录。脚本会自动查找其中含有门位配置的 UE5 工程目录，保留解压后的原目录名即可。
 
 ```text
 assets/
