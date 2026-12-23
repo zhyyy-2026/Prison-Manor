@@ -46,6 +46,9 @@
 Prison-Manor/
 ├── Docs/                     导览与制作文档
 │   ├── Plans/                四层平面图、路线和机关位置
+│   ├── AGENTS.md             开发与验证规范
+│   ├── CHANGELOG.md          版本记录
+│   ├── CONTRIBUTING.md       维护状态与二次创作说明
 │   └── Workflow.md           建模案例与画面验收方法
 ├── Tools/                    模型与导览图制作工具
 │   ├── Models/               FBX、GLB 导出和植被还原脚本
@@ -58,13 +61,9 @@ Prison-Manor/
 │   ├── PrisonManor.uproject  独立版工程模板
 │   ├── BuildPlayer.ps1       构建入口
 │   └── README.md             编译、打包和验证步骤
-├── LICENSE.md                许可总览与视频、动画商用授权
-├── LICENSE-ASSETS.md         原创模型、材质与美术许可
-├── LICENSE-CODE.md           原创代码许可
-├── THIRD_PARTY_NOTICES.md    第三方声明与素材清单
-├── CONTRIBUTING.md           维护状态与二次创作说明
-├── AGENTS.md                 开发与验证规范
-└── CHANGELOG.md              版本记录
+├── README.md                 项目介绍与下载说明
+├── LICENSE.md                视频与动画、原创美术资产及代码的使用许可
+└── THIRD_PARTY_NOTICES.md    第三方声明与素材清单
 ```
 
 ## 创作者与开发者
@@ -87,16 +86,16 @@ $project = Get-ChildItem -File -Filter *.uproject
 
 ## 使用许可
 
-**视频和动画可以商用。** 使用本项目有权授权的原创内容，只需在成片或发布说明中署名 `yuzhouge`，无需申请或公开工程和源码。平台收益、广告赞助、付费委托及成片销售均可，详见[视频与动画商业使用补充授权](LICENSE.md#视频与动画商业使用补充授权)。
+- **[视频与动画](LICENSE.md#视频与动画商业使用补充授权)**　使用本项目可授权的原创内容，成片或发布说明中只需署名 `yuzhouge`。平台收益、广告赞助、付费委托和成片销售均可，无需另行申请或公开工程、源码。
+- **[原创美术资产](LICENSE.md#原创美术资产许可)**　适用 CC BY-NC-SA 4.0。作者署名写 `yuzhouge`，免附项目来源。分享时仍须保留许可说明、标注修改，分享改编资产时须按相同方式共享。
+- **[原创代码](LICENSE.md#原创代码许可)**　适用项目专用非商业许可。分发源码或程序时须保留 `zhyyy-2026`、项目名、仓库链接和代码许可全文，并标注改动。
 
-[原创美术资产](LICENSE-ASSETS.md)沿用 CC BY-NC-SA 4.0，[原创代码](LICENSE-CODE.md)沿用项目专用非商业许可。工程、模型、材质和代码本身仍限非商业分发。商业游戏等其他商业用途须另获授权。
-
-以上授权适用于 v1.0.0 和 v1.1.0 的相应原创内容。原作素材、UE5 引擎和第三方内容另见[第三方声明](THIRD_PARTY_NOTICES.md)。
+以上授权同样适用于 [v1.0.0 和 v1.1.0 的相应原创部分](LICENSE.md#历史版本补充授权)。工程、模型、材质和代码本身仍限非商业分发，商业游戏等其他商业用途须另获授权。原作素材、UE5 引擎、第三方内容及调用 Blender Python API 的脚本均另见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ## 制作与协作
 
 - [制作流程、提示词示例与画面对比](Docs/Workflow.md) · [石拱建模脚本](Tools/Workflow/stone_arch.py) · [导览图生成方法](Tools/Plans/README.md)
-- [维护状态与二次创作](CONTRIBUTING.md) · [开发规范](AGENTS.md) · [版本记录](CHANGELOG.md)
+- [维护状态与二次创作](Docs/CONTRIBUTING.md) · [开发规范](Docs/AGENTS.md) · [版本记录](Docs/CHANGELOG.md)
 
 ## Credits / 制作名单
 

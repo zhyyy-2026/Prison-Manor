@@ -41,7 +41,7 @@ if not parts[1]:
     raise SystemExit("Check MaxIoStorePartitionSizeMB and create a new staged build")
 
 parts[0].append((repo / "Windows" / "Play.txt", "开始漫游.txt"))
-for name in ("LICENSE.md", "LICENSE-ASSETS.md", "LICENSE-CODE.md", "THIRD_PARTY_NOTICES.md"):
+for name in ("LICENSE.md", "THIRD_PARTY_NOTICES.md"):
     parts[0].append((repo / name, name))
 targets = [destination / f"Prison-Manor-Windows-0{i}-of-02.zip" for i in (1, 2)]
 if any(t.exists() for t in targets):

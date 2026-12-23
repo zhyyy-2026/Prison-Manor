@@ -8,7 +8,7 @@ Prison Manor 采用 Vibe Coding 方式制作。[zhyyy-2026](https://github.com/z
 
 ## 排除项与组合使用
 
-下列内容不在[资产许可](LICENSE-ASSETS.md)、[代码许可](LICENSE-CODE.md)或[视频与动画商业使用补充授权](LICENSE.md#视频与动画商业使用补充授权)内。视频和动画中出现的原画、音乐、角色等也须核对相应权利。
+下列内容不在[资产许可](LICENSE.md#原创美术资产许可)、[代码许可](LICENSE.md#原创代码许可)或[视频与动画商业使用补充授权](LICENSE.md#视频与动画商业使用补充授权)内。视频和动画中出现的原画、音乐、角色等也须核对相应权利。
 
 | 内容 | 使用前应核对的事项 |
 | --- | --- |
@@ -33,7 +33,7 @@ Prison Manor 采用 Vibe Coding 方式制作。[zhyyy-2026](https://github.com/z
 
 ## v1.1.0 衍生包
 
-- Windows 版使用下列 v1.0.0 工程中的场景及相关资源。另附 C++ 漫游程序、UE5 运行所需组件、Microsoft 运行库安装包和引擎生成的 `NOTICES.txt`。请保留这些文件及其各自的声明。Windows 01 包内附[许可总览](LICENSE.md)、资产许可、代码许可和第三方声明。源代码、制作示例和导览图随[对应版本的仓库](https://github.com/zhyyy-2026/Prison-Manor/tree/v1.1.0)提供。
+- Windows 版使用下列 v1.0.0 工程中的场景及相关资源。另附 C++ 漫游程序、UE5 运行所需组件、Microsoft 运行库安装包和引擎生成的 `NOTICES.txt`。请保留这些文件及其各自的声明。Windows 01 包内附[项目许可](LICENSE.md)、本声明及 `NOTICES.txt`。源代码、制作示例和导览图随[对应版本的仓库](https://github.com/zhyyy-2026/Prison-Manor/tree/v1.1.0)提供。
 - FBX 和 GLB 各含 27 个模块，来自下列 Blender 模型。附植被位置与还原脚本，未附 79 个图像数据块。模型的外观、材质名称和顶点颜色仍与源模型有关。
 - 下方清单按源工程归类。打包时 UE5 会筛选和转换资源，源文件数量不等于独立程序实际装载的文件数量。
 
