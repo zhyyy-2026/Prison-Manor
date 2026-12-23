@@ -4,6 +4,8 @@ yuzhouge 将《Prison Manor · 监牢》中有权授权的原创三维模型、�
 
 [协议法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans) · [简明说明](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) · [适用版本](LICENSE.md) · [排除项与素材清单](THIRD_PARTY_NOTICES.md)
 
+制作视频或动画可直接采用[视频与动画商业使用补充授权](LICENSE.md#视频与动画商业使用补充授权)。以下条款适用于按 CC 协议使用和分享资产的情形。
+
 ## 作者署名
 
 分享上述资产或其改编作品时，**作者署名只需写 `yuzhouge`**。无需标注项目名、作品出处、GitHub 账号或来源链接，也无需 @ 作者。

@@ -8,7 +8,7 @@ Prison Manor 采用 Vibe Coding 方式制作。[zhyyy-2026](https://github.com/z
 
 ## 排除项与组合使用
 
-[许可总览](LICENSE.md)中的[资产许可](LICENSE-ASSETS.md)与[代码许可](LICENSE-CODE.md)仅覆盖许可人有权授权的原创部分。下列内容不在这两份许可内。
+下列内容不在[资产许可](LICENSE-ASSETS.md)、[代码许可](LICENSE-CODE.md)或[视频与动画商业使用补充授权](LICENSE.md#视频与动画商业使用补充授权)内。视频和动画中出现的原画、音乐、角色等也须核对相应权利。
 
 | 内容 | 使用前应核对的事项 |
 | --- | --- |
@@ -17,11 +17,11 @@ Prison Manor 采用 Vibe Coding 方式制作。[zhyyy-2026](https://github.com/z
 | 外部作品、素材库及来源未明的部分 | 包括外部插画、照片、字体、录音和可能使用的 Fab、Megascans 等资源。依据各自许可使用。未取得授权且无法律依据时，请勿提取、随包发布或转授。 |
 | 工具及运行库 | Blender、Python、NumPy、Pillow、Microsoft 运行库等各自适用其条款。运行程序或脚本所需的依赖不因本项目引用而改用项目许可。Windows 包内请保留 `NOTICES.txt` 中的 FreeType 等声明。 |
 
-**UE5 与相同方式共享。** [Epic 引擎协议第 6(c) 条](https://www.unrealengine.com/eula/unreal)限制可能使引擎受其他条款约束的组合，并列举了 CC BY-SA。将 CC BY-NC-SA 资产与 UE5 组合使用或分发时，需要另行核实兼容性。两份项目许可均不改变引擎条款。无法同时遵守时，应先向相应权利人取得独立授权或替换相关内容。
+**UE5 与相同方式共享。** [Epic 引擎协议第 6(c) 条](https://www.unrealengine.com/eula/unreal)限制可能使引擎受其他条款约束的组合，并列举了 CC BY-SA。将 CC BY-NC-SA 资产与 UE5 组合使用或分发时，需要另行核实兼容性。项目授权不改变引擎条款。无法同时遵守时，应先向相应权利人取得独立授权或替换相关内容。
 
 ### Blender Python 脚本
 
-根据 [Blender 官方许可说明](https://www.blender.org/about/license/)，发布调用其 Python API 的脚本涉及 GPL 兼容要求。以下脚本及其旧版副本暂不纳入项目非商业代码许可，本次也未另行授予新许可。对外分发前需先解决许可兼容问题。
+根据 [Blender 官方许可说明](https://www.blender.org/about/license/)，发布调用其 Python API 的脚本涉及 GPL 兼容要求。以下脚本及其旧版副本均不在本项目的代码许可或视频与动画补充授权内。对外分发前需先解决许可兼容问题。
 
 - `Tools/Models/export_layout.py`
 - `Tools/Models/export_models.py`
@@ -29,7 +29,7 @@ Prison Manor 采用 Vibe Coding 方式制作。[zhyyy-2026](https://github.com/z
 - `Tools/Plans/sections.py`
 - `Tools/Workflow/stone_arch.py`
 
-原创模型与图像的许可独立于脚本。使用 Blender 制作的美术作品仍按[资产许可](LICENSE-ASSETS.md)核对权属和适用范围。
+原创模型与图像的授权独立于脚本，详见[许可总览](LICENSE.md)。
 
 ## v1.1.0 衍生包
 
@@ -73,7 +73,7 @@ UE5 工程中识别到四个音效资源。本地制作记录中存在对应的�
 | `A_Cord_Step`、`A_Cord_Travel`、`A_Cord_Unseal` | Cord 工具生成三段 48 kHz 单声道音效。合成脚本注明无需录音、采样包或外部脉冲响应 |
 | `A_Escapement_Lift` | Escapement 工具以程序合成机械电梯音效，经 `LiftWind.wav` 导入 |
 
-以上音效未纳入本次美术或代码授权，需另行确认作者及允许的复用方式。如后续单独分发合成工具，请同时记录其依赖与适用条款。
+以上音效未纳入项目许可或视频与动画补充授权，需另行确认作者及允许的复用方式。如后续单独分发合成工具，请同时记录其依赖与适用条款。
 
 ## Blender 内嵌图像
 

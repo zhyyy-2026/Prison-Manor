@@ -8,7 +8,7 @@ Prison Manor 是我的个人 Vibe Coding 项目。我提出需求并反馈实机
 
 ## 自行修改与二次创作
 
-你可以在[项目许可](LICENSE.md)允许的范围内自行修改和分享作品，无需向本仓库提交改动。分享原创模型或美术二创时，作者署名只需写 `yuzhouge`，无需标注项目名或来源链接。许可说明和修改记录见[资产许可中的示例](LICENSE-ASSETS.md)。如涉及[代码](LICENSE-CODE.md)或[第三方素材](THIRD_PARTY_NOTICES.md)，请分别核对相应条款。
+你可以按[项目许可](LICENSE.md)自行修改和分享作品，无需向本仓库提交改动。制作视频或动画请看[补充授权](LICENSE.md#视频与动画商业使用补充授权)。分发模型或代码请分别核对[资产许可](LICENSE-ASSETS.md)和[代码许可](LICENSE-CODE.md)，并留意[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 - 修改场景或交互时，可参考[开发规范](AGENTS.md)、[制作流程](Docs/Workflow.md)和 [Windows 构建说明](Windows/README.md)。
 - 分享修复方法时，建议写明适用版本、问题出现的条件、改动原因、验证结果和已知限制，方便其他人判断能否使用。
