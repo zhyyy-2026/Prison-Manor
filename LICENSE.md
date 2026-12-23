@@ -1,6 +1,6 @@
 # Prison Manor · 监牢使用许可
 
-[Prison Manor](https://github.com/zhyyy-2026/Prison-Manor) 由 [zhyyy-2026](https://github.com/zhyyy-2026) 免费分享。以下许可仅适用于作者有权授权的原创部分，也适用于 [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) 和 [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0) 的既有下载包。
+[Prison Manor](https://github.com/zhyyy-2026/Prison-Manor) 由 [zhyyy-2026](https://github.com/zhyyy-2026) 免费分享。以下许可仅适用于作者有权授权的原创部分，也适用于 [v1.0.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.0.0) 和 [v1.1.0](https://github.com/zhyyy-2026/Prison-Manor/releases/tag/v1.1.0) 的既有下载包。下载包用户可[查看最新授权](https://github.com/zhyyy-2026/Prison-Manor/blob/main/LICENSE.md)。
 
 ## 视频与动画商业使用补充授权
 
@@ -24,6 +24,6 @@ UE5 工程、Blender 模型、材质和代码本身仍限非商业分发。
 
 ## 不在授权范围内的内容
 
-以上授权均不涵盖《魔法少女的魔女审判》原作素材、UE5 引擎、第三方作品或权属未明的内容。即使只在成片中使用，也须另行核对相关权利。五个使用 Blender Python API 的脚本、音效、说明文字和纯数据也不在授权范围内。详见[第三方声明与素材清单](THIRD_PARTY_NOTICES.md)。
+以上授权均不涵盖《魔法少女的魔女审判》原作素材、UE5 引擎、第三方作品或权属未明的内容。即使只在成片中使用，也须另行核对相关权利。五个使用 Blender Python API 的脚本、音效、说明文字和纯数据也不在授权范围内。详见[第三方声明与素材清单](THIRD_PARTY_NOTICES.md)。分发时请保留随包提供的 `NOTICES.txt` 等独立声明。
 
 法律允许的使用及已取得的独立授权不受影响。

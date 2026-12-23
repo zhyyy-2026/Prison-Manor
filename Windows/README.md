@@ -39,7 +39,7 @@ $outputRoot = '<新建的独立输出目录>'
 
 ## 生成可分发的两个 ZIP
 
-打包前请阅读[许可总览](../LICENSE.md)，在包含许可文件的仓库根目录运行下方命令。核对 01 包内的 `LICENSE.md`、`LICENSE-ASSETS.md`、`LICENSE-CODE.md`、`LICENSES.md`、`THIRD_PARTY_NOTICES.md` 和 `NOTICES.txt`。分发整包前还须确认引擎和第三方内容的使用权限。
+打包前请阅读[许可总览](../LICENSE.md)，在包含许可文件的仓库根目录运行下方命令。核对 01 包内的 `LICENSE.md`、`LICENSE-ASSETS.md`、`LICENSE-CODE.md`、`THIRD_PARTY_NOTICES.md` 和 `NOTICES.txt`。分发整包前还须确认引擎和第三方内容的使用权限。
 
 ```powershell
 python .\Windows\Tools\ZipPlayer.py "$outputRoot\Output\Windows" "$outputRoot\Downloads"
