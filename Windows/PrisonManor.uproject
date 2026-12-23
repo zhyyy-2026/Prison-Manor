@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Architecture",
+  "Description": "Prison Manor Windows walkthrough",
+  "Modules": [
+    { "Name": "PrisonManor", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "PythonScriptPlugin", "Enabled": false },
+    { "Name": "EditorScriptingUtilities", "Enabled": false },
+    { "Name": "AndroidFileServer", "Enabled": false }
+  ]
+}

@@ -1,0 +1,35 @@
+# Generated Unreal artifacts and workstation state
+**/Binaries/
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
+**/.vs/
+**/.idea/
+**/.codex/
+**/__pycache__/
+*.py[cod]
+*.sln
+*.pdb
+*.log
+.env
+.env.*
+*.pem
+*.key
+
+# Original project assets and release packages are distributed separately
+*.uasset
+*.umap
+*.blend
+*.blend[0-9]*
+*.fbx
+*.glb
+*.zip
+*.zip.[0-9]*
+*.7z
+*.pak
+*.ucas
+*.utoc
+*.exe
+*.dll
+Thumbs.db
+.DS_Store

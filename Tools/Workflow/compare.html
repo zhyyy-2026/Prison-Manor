@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>机位校对 · Prison Manor</title>
+<style>
+:root { color-scheme:dark; --ink:#f1eadd; --paper:#171719; --accent:#e3be84; --mute:#bbb6b0; --line:#433f3a; --pos:50% }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif }
+main { width:min(1460px,95vw); margin:auto; padding:clamp(16px,3vh,36px) 0 }
+header, .row, .tools, .slot, .switch, footer { display:flex; align-items:center; gap:12px }
+header, footer { justify-content:space-between }
+header { flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:16px }
+h1 { font:600 clamp(21px,3vw,30px)/1.1 Georgia,"Songti SC",serif; margin:0; letter-spacing:.03em }
+header b { font:normal .64em/1.2 system-ui; color:var(--mute); margin-left:.55em; padding-left:.9em; border-left:1px solid var(--line) }
+header small { color:var(--accent); letter-spacing:.07em }
+button, select, input { font:inherit; color:inherit; accent-color:var(--accent); cursor:pointer }
+button, select { padding:8px 14px; background:#242326; border:1px solid var(--line); border-radius:6px }
+button:hover:not(:disabled),select:hover,.slot.over { border-color:var(--accent) }
+button:disabled { opacity:.48; cursor:default }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.slots { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0 }
+.slot { padding:12px 16px; background:#222124; min-width:0; text-align:left }
+.slot b { font:italic 24px Georgia,serif; color:var(--accent); padding-right:12px; border-right:1px solid var(--line) }
+.slot strong { font-size:15px; font-weight:500 }
+.slot output { margin-left:auto; color:var(--mute); font-size:13px; font-variant-numeric:tabular-nums }
+.stage { position:relative; height:clamp(280px,calc(100svh - 310px),840px); border:1px solid var(--line); overflow:hidden; isolation:isolate; background:#0c0c0f; border-radius:6px }
+.empty { position:absolute; inset:0; text-align:center; display:grid; align-content:center; justify-items:center; background:linear-gradient(90deg,#ffffff07 1px,transparent 1px),linear-gradient(#ffffff07 1px,transparent 1px),radial-gradient(ellipse at center,#262529,#141418); background-size:40px 40px,40px 40px,auto }
+.arch { width:66px; height:88px; border-radius:33px 33px 0 0; border:1px solid var(--accent); border-bottom:0; position:relative; margin-bottom:17px; box-shadow:inset 0 0 0 6px #292729,inset 0 0 0 7px #b4986f }
+.arch::before, .arch::after { content:""; position:absolute; background:var(--accent); width:96px; height:1px; bottom:0; left:-16px }
+.arch::after { width:12px; height:12px; top:-6px; left:26px; transform:rotate(45deg) }
+.empty strong { font:normal clamp(18px,2.3vw,25px) Georgia,"Songti SC",serif; letter-spacing:.055em }
+.empty span { margin-top:7px; font-size:13px; color:var(--mute) }
+.stage.filled .empty, [hidden] { display:none }
+.layer, .grid { position:absolute; inset:0; pointer-events:none }
+.layer { background:#0c0c0f }
+.layer img { position:absolute; display:block }
+.stage.split #top { clip-path:inset(0 calc(100% - var(--pos)) 0 0) }
+.stage.mix #top { opacity:var(--alpha) }
+.stage.diff #top { mix-blend-mode:difference }
+.stage.split { cursor:ew-resize; touch-action:none; user-select:none }
+.stage:not(.split) .seam { display:none }
+.seam { position:absolute; left:var(--pos); height:100%; background:#f2cb89; width:2px; transform:translateX(-50%); pointer-events:none; box-shadow:0 0 4px #0009 }
+.seam::after { content:"‹  ›"; position:absolute; left:50%; top:50%; width:42px; height:42px; text-align:center; transform:translate(-50%,-50%); border-radius:50%; background:#f2cb89; color:#282122; font:700 24px/38px Georgia,serif; box-shadow:0 1px 8px #0009 }
+.grid { background:linear-gradient(90deg,#ffedc480 1px,transparent 1px),linear-gradient(#ffedc480 1px,transparent 1px); background-size:calc(100% / 3) calc(100% / 3) }
+.tools { margin-top:16px; flex-wrap:wrap }
+.switch { display:flex; gap:0 }
+.switch button { border-radius:0; margin-right:-1px }
+.switch button:first-child { border-radius:6px 0 0 6px }
+.switch button:last-child { border-radius:0 6px 6px 0 }
+.switch button[aria-pressed=true] { background:var(--accent); color:#292222; border-color:var(--accent) }
+.range { flex:1; min-width:180px }
+#slider { flex:1; min-width:100px; width:0; margin:0 }
+#value { width:4em; text-align:right; font-variant-numeric:tabular-nums; color:var(--accent) }
+label { white-space:nowrap; cursor:pointer }
+footer { color:var(--mute); margin-top:14px; font-size:13px; align-items:flex-start; flex-wrap:wrap }
+#status.warn { color:#f4be83 }
+@media(max-width:760px) {
+  main { width:94vw }
+  .tools { gap:10px }
+  .range { order:3; flex-basis:100% }
+  .slot { flex-wrap:wrap; gap:6px; padding:8px 10px }
+  .slot b { font-size:19px; padding-right:8px }
+  .slot output { width:100%; font-size:12px }
+  button,select { padding:7px 10px }
+  .stage { height:clamp(260px,49svh,560px) }
+  footer { gap:5px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Prison Manor<b>机位校对</b></h1>
+    <small>仅本机预览 · 图像不会上传</small>
+  </header>
+  <section class="slots" aria-label="选择画面">
+    <button class="slot" id="ref"><b>A</b><strong>选择参考图</strong><output>点击或拖入</output></button>
+    <button class="slot" id="shot"><b>B</b><strong>选择实机图</strong><output>点击或拖入</output></button>
+    <input type="file" id="fileA" accept="image/png,image/jpeg,image/webp" hidden>
+    <input type="file" id="fileB" accept="image/png,image/jpeg,image/webp" hidden>
+  </section>
+  <div id="stage" class="stage" role="group" aria-label="画面对比区域">
+    <div class="empty">
+      <div class="arch" aria-hidden="true"></div>
+      <strong>选择同一机位的两张图</strong>
+      <span>支持 PNG、JPEG 和 WebP</span>
+    </div>
+    <div id="bottom" class="layer" hidden></div>
+    <div id="top" class="layer" hidden></div>
+    <div id="grid" class="grid" hidden></div>
+    <div class="seam"></div>
+  </div>
+  <section class="tools" aria-label="对比方式">
+    <div class="switch">
+      <button data-mode="split" aria-pressed="true" disabled>分屏</button>
+      <button data-mode="mix" aria-pressed="false" disabled>叠加</button>
+      <button data-mode="diff" aria-pressed="false" disabled>差异</button>
+    </div>
+    <div class="row range">
+      <input id="slider" type="range" min="0" max="100" value="50" aria-label="参考图占比" disabled>
+      <output id="value" for="slider">50%</output>
+    </div>
+    <select id="fit" aria-label="画面对齐方式">
+      <option value="contain">等比居中</option>
+      <option value="pixels">左上对齐 · 同像素比例</option>
+    </select>
+    <label><input id="thirds" type="checkbox"> 三分线</label>
+    <button id="clear" disabled>清空</button>
+  </section>
+  <footer>
+    <span id="status" role="status">先选择两张图，再拖动分界线。</span>
+    <span id="guide">选中滑块后可用方向键微调，Home / End 查看单图。</span>
+  </footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const stage = byId("stage"), slider = byId("slider"), value = byId("value");
+const fit = byId("fit"), statusLine = byId("status"), clearButton = byId("clear");
+const modes = document.querySelectorAll("[data-mode]");
+const slots = [
+  { button: byId("ref"), file: byId("fileA"), layer: byId("top"), label: "参考图", rev: 0 },
+  { button: byId("shot"), file: byId("fileB"), layer: byId("bottom"), label: "实机图", rev: 0 }
+];
+let mode = "split", frame = null;
+
+function position() {
+  const pct = Number(slider.value);
+  stage.style.setProperty("--pos", frame ? (frame.left + frame.width * pct / 100) + "px" : pct + "%");
+  stage.style.setProperty("--alpha", String(pct / 100));
+  value.textContent = mode === "diff" ? "|A − B|" : pct + "%";
+}
+function layout() {
+  const active = slots.filter(s => s.img);
+  frame = null;
+  if (!active.length) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const commonW = Math.max(...active.map(s => s.img.naturalWidth));
+  const commonH = Math.max(...active.map(s => s.img.naturalHeight));
+  let width = 0, height = 0;
+  for (const {img} of active) {
+    const paired = fit.value === "pixels";
+    const fw = paired ? commonW : img.naturalWidth, fh = paired ? commonH : img.naturalHeight;
+    const scale = Math.min(w / fw, h / fh);
+    width = Math.max(width, fw * scale);
+    height = Math.max(height, fh * scale);
+    Object.assign(img.style, { left: (w - fw*scale)/2 + "px", top: (h - fh*scale)/2 + "px",
+      width: img.naturalWidth * scale + "px", height: img.naturalHeight * scale + "px" });
+  }
+  frame = { left: (w - width) / 2, width };
+  Object.assign(byId("grid").style, { left: frame.left + "px", top: (h - height)/2 + "px",
+    width: width + "px", height: height + "px" });
+  position();
+}
+function refresh() {
+  const [a,b] = slots.map(s => s.img);
+  const ready = Boolean(a && b);
+  stage.className = "stage" + (a || b ? " filled" : "") + (ready ? " " + mode : "");
+  clearButton.disabled = !slots.some(s => s.img || s.pending);
+  slider.disabled = !ready || mode === "diff";
+  for (const btn of modes) {
+    btn.disabled = !ready;
+    btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode));
+  }
+  for (const s of slots) {
+    s.layer.hidden = !s.img;
+    s.button.querySelector("strong").textContent = (s.img ? "更换" : "选择") + s.label;
+    s.button.querySelector("output").textContent = s.img
+      ? s.img.naturalWidth + " × " + s.img.naturalHeight : "点击或拖入";
+  }
+  const unequal = ready && (a.naturalWidth !== b.naturalWidth || a.naturalHeight !== b.naturalHeight);
+  statusLine.classList.toggle("warn", Boolean(unequal));
+  if (slots.some(s => s.pending)) statusLine.textContent = "正在读取本地图片…";
+  else if (!ready) statusLine.textContent = a ? "请选择实机图 B。" : b ? "请选择参考图 A。" : "先选择两张图，再拖动分界线。";
+  else if (unequal) statusLine.textContent = fit.value === "pixels"
+    ? "尺寸不同，按同一比例从左上角对齐。请只比较重合区域。"
+    : "尺寸不同，两图已各自等比缩放。微调机位时可切换到左上对齐。";
+  else statusLine.textContent = "尺寸一致 · " + (mode === "split" ? "左侧 A 参考图，右侧 B 实机图" :
+    mode === "mix" ? "滑块调节参考图 A 的不透明度" : "差异图中，相同部分显示为黑色");
+  byId("guide").textContent = mode === "diff" ? "差异包含光照与画质变化，不能直接换算为位置偏差。" :
+    "选中滑块后可用方向键微调，Home / End 查看单图。";
+  layout();
+  if (!frame) position();
+}
+
+async function loadPicture(slot, file) {
+  if (!file) return;
+  const rev = ++slot.rev;
+  slot.pending = true;
+  refresh();
+  let url, failed = false;
+  try {
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw Error("format");
+    url = URL.createObjectURL(file);
+    const img = new Image();
+    img.alt = slot.label;
+    img.src = url;
+    await img.decode();
+    if (slot.rev !== rev) return;
+    slot.layer.replaceChildren(img);
+    if (slot.img) URL.revokeObjectURL(slot.img.src);
+    slot.img = img;
+    url = null;
+  } catch {
+    failed = true;
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+    if (slot.rev === rev) {
+      slot.pending = false;
+      refresh();
+      if (failed) {
+        statusLine.textContent = slot.label + "读取失败，请选择有效的 PNG、JPEG 或 WebP。";
+        statusLine.classList.add("warn");
+      }
+    }
+  }
+}
+
+for (const slot of slots) {
+  slot.button.onclick = () => slot.file.click();
+  slot.file.onchange = () => {
+    loadPicture(slot, slot.file.files[0]);
+    slot.file.value = "";
+  };
+  slot.button.ondragover = e => { e.preventDefault(); slot.button.classList.add("over"); };
+  slot.button.ondragleave = () => slot.button.classList.remove("over");
+  slot.button.ondrop = e => {
+    e.preventDefault();
+    slot.button.classList.remove("over");
+    loadPicture(slot, e.dataTransfer.files[0]);
+  };
+}
+for (const event of ["drop","dragover"]) window.addEventListener(event, e => e.preventDefault());
+for (const btn of modes) btn.onclick = () => { mode = btn.dataset.mode; refresh(); };
+fit.onchange = refresh;
+byId("thirds").onchange = e => { byId("grid").hidden = !e.target.checked; };
+clearButton.onclick = () => {
+  for (const s of slots) {
+    ++s.rev;
+    s.pending = false;
+    if (s.img) URL.revokeObjectURL(s.img.src);
+    s.img = null;
+    s.layer.replaceChildren();
+  }
+  mode = "split";
+  slider.value = 50;
+  fit.value = "contain";
+  byId("thirds").checked = false;
+  byId("grid").hidden = true;
+  refresh();
+};
+slider.oninput = position;
+function drag(e) {
+  if (!frame || !frame.width) return;
+  const x = e.clientX - stage.getBoundingClientRect().left - stage.clientLeft - frame.left;
+  slider.value = Math.round(100 * Math.max(0, Math.min(1, x / frame.width)));
+  position();
+}
+stage.onpointerdown = e => {
+  if (!stage.classList.contains("split") || e.button !== 0) return;
+  stage.setPointerCapture(e.pointerId);
+  drag(e);
+};
+stage.onpointermove = e => { if (stage.hasPointerCapture(e.pointerId)) drag(e); };
+new ResizeObserver(layout).observe(stage);
+refresh();
+</script>
+</body>
+</html>
