@@ -46,7 +46,6 @@
 Prison-Manor/
 ├── Docs/                     导览与制作文档
 │   ├── Plans/                四层平面图、路线和机关位置
-│   ├── AGENTS.md             开发与验证规范
 │   ├── CHANGELOG.md          版本记录
 │   ├── CONTRIBUTING.md       维护状态与二次创作说明
 │   └── Workflow.md           建模案例与画面验收方法
@@ -62,6 +61,7 @@ Prison-Manor/
 │   ├── BuildPlayer.ps1       构建入口
 │   └── README.md             编译、打包和验证步骤
 ├── README.md                 项目介绍与下载说明
+├── AGENTS.md                 使用 AI 继续开发时的工程与验证规范
 ├── LICENSE.md                视频与动画、原创美术资产及代码的使用许可
 └── THIRD_PARTY_NOTICES.md    第三方声明与素材清单
 ```
@@ -95,7 +95,7 @@ $project = Get-ChildItem -File -Filter *.uproject
 ## 制作与协作
 
 - [制作流程、提示词示例与画面对比](Docs/Workflow.md) · [石拱建模脚本](Tools/Workflow/stone_arch.py) · [导览图生成方法](Tools/Plans/README.md)
-- [维护状态与二次创作](Docs/CONTRIBUTING.md) · [开发规范](Docs/AGENTS.md) · [版本记录](Docs/CHANGELOG.md)
+- [维护状态与二次创作](Docs/CONTRIBUTING.md) · [使用 AI 继续开发](AGENTS.md) · [版本记录](Docs/CHANGELOG.md)
 
 ## Credits / 制作名单
 
