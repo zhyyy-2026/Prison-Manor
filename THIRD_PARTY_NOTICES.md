@@ -50,6 +50,8 @@ Prison Manor 采用 Vibe Coding 方式制作。[zhyyy-2026](https://github.com/z
 
 ## 图像与场景素材
 
+README 的[星空花田封面](Docs/VideoCover.jpg)取自 yuzhouge 发布的 [B 站视频](https://www.bilibili.com/video/BV1x1UXzAEzZ/)，用于展示项目并链接至原视频。画面中的蓝色星云图见下表。
+
 下表省略了 UE5 资源的 `.uasset` 后缀。制作记录可帮助定位原始内容，具体作者、授权来源及要求的署名文本仍需逐项补齐。
 
 | 资源或组别 | 已知用途和来源线索 | 待补充 |

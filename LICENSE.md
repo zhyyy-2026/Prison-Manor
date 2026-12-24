@@ -104,4 +104,6 @@ yuzhouge
 
 [五个调用 Blender Python API 的脚本及其随包副本](THIRD_PARTY_NOTICES.md#blender-python-脚本)涉及独立的 GPL 兼容问题，不在上述授权内。音效、说明文字和纯数据也未在此授权。详见[第三方声明与素材清单](THIRD_PARTY_NOTICES.md)。
 
+README 视频封面的来源与用途见[图像与场景素材](THIRD_PARTY_NOTICES.md#图像与场景素材)。
+
 分发时请保留第三方组件随附的许可证、`NOTICES.txt` 等独立声明。法律允许的使用及已取得的独立授权不受影响。

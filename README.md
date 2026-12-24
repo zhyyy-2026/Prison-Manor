@@ -1,6 +1,12 @@
 # Prison Manor · 监牢
 
-《魔法少女的魔女审判》非官方三维场景重制。
+**《魔法少女的魔女审判》非官方三维场景重制。**
+
+### ▶ [gpt6.3还原魔裁建筑【完结篇｜附工程文件】（B 站）](https://www.bilibili.com/video/BV1x1UXzAEzZ/)
+
+[![星空下的蓝色花田与石板路，点击观看《监牢》实机演示](Docs/VideoCover.jpg)](https://www.bilibili.com/video/BV1x1UXzAEzZ/)
+
+*点击封面前往 B 站观看，片长 5 分钟。*
 
 这个项目全程采用 **Vibe Coding**。我只负责提供参考图、描述需求，再根据实机效果提出修改意见。**其余制作工作全部由 AI 完成。**
 
@@ -46,6 +52,7 @@
 Prison-Manor/
 ├── Docs/                     导览与制作文档
 │   ├── Plans/                四层平面图、路线和机关位置
+│   ├── VideoCover.jpg        B 站视频封面
 │   ├── CHANGELOG.md          版本记录
 │   ├── CONTRIBUTING.md       维护状态与二次创作说明
 │   └── Workflow.md           建模案例与画面验收方法
